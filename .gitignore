@@ -3,6 +3,3 @@ statusbar/packages/*
 statusbar/statusbar
 statusbar/statusbar.h
 scripts/autostart.sh
-scripts/xmodmap
-scripts/network.py
-scripts/__pycache__

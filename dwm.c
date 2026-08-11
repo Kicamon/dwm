@@ -1111,6 +1111,7 @@ int drawstatusbar(Monitor *m, int bh, char *stext) {
         char *p;
         char buf8[8], buf5[5];
         uint textsalpha;
+        int hasdynfg = 0, hasdynbg = 0;
 
         if (showsystray && m == systraytomon(m))
                 system_w = getsystraywidth();
@@ -1181,7 +1182,10 @@ int drawstatusbar(Monitor *m, int bh, char *stext) {
                                                 sscanf(buf5, "%x", &textsalpha);
                                         }
 
+                                        if (hasdynfg)
+                                                drw_clr_free(drw, &drw->scheme[ColFg]);
                                         drw_clr_create(drw, &drw->scheme[ColFg], buf8);
+                                        hasdynfg = 1;
                                 } else if (text[i] == 'b') {
                                         memcpy(buf8, (char *)text + i + 1, 7);
                                         buf8[7] = '\0';
@@ -1193,13 +1197,21 @@ int drawstatusbar(Monitor *m, int bh, char *stext) {
                                                 i += 4;
                                                 sscanf(buf5, "%x", &textsalpha);
                                         }
+                                        if (hasdynbg)
+                                                drw_clr_free(drw, &drw->scheme[ColBg]);
                                         drw_clr_create(drw, &drw->scheme[ColBg], buf8);
+                                        hasdynbg = 1;
                                 } else if (text[i] == 's') {
                                         while (text[i + 1] != '^')
                                                 i++;
                                 } else if (text[i] == 'd') {
+                                        if (hasdynfg)
+                                                drw_clr_free(drw, &drw->scheme[ColFg]);
+                                        if (hasdynbg)
+                                                drw_clr_free(drw, &drw->scheme[ColBg]);
                                         drw->scheme[ColFg] = scheme[SchemeNorm][ColFg];
                                         drw->scheme[ColBg] = scheme[SchemeNorm][ColBg];
+                                        hasdynfg = hasdynbg = 0;
                                 }
                         }
 
@@ -1214,6 +1226,14 @@ int drawstatusbar(Monitor *m, int bh, char *stext) {
                 drw_text(drw, x, 0, w, bh, 0, text, 0);
                 status_w += w;
         }
+
+        /* free any dynamically allocated colors before restoring scheme */
+        if (hasdynfg)
+                drw_clr_free(drw, &drw->scheme[ColFg]);
+        if (hasdynbg)
+                drw_clr_free(drw, &drw->scheme[ColBg]);
+        drw->scheme[ColFg] = scheme[SchemeNorm][ColFg];
+        drw->scheme[ColBg] = scheme[SchemeNorm][ColBg];
 
         drw_setscheme(drw, scheme[SchemeNorm]);
         free(p);
@@ -3314,6 +3334,9 @@ XImage *getwindowximage(Client *c) {
         XRenderComposite(dpy, hasAlpha ? PictOpOver : PictOpSrc, picture, 0, pixmapPicture, 0, 0, 0,
                          0, 0, 0, c->w, c->h);
         XImage *img = XGetImage(dpy, pixmap, 0, 0, c->w, c->h, AllPlanes, ZPixmap);
+        XRenderFreePicture(dpy, picture);
+        XRenderFreePicture(dpy, pixmapPicture);
+        XFreePixmap(dpy, pixmap);
         img->red_mask = format2->direct.redMask << format2->direct.red;
         img->green_mask = format2->direct.greenMask << format2->direct.green;
         img->blue_mask = format2->direct.blueMask << format2->direct.blue;
@@ -3341,6 +3364,7 @@ XImage *scaledownimage(Client *c, unsigned int cw, unsigned int ch) {
                 }
         }
         scaled_image->depth = orig_image->depth;
+        XDestroyImage(orig_image);
         return scaled_image;
 }
 
@@ -3412,6 +3436,7 @@ void setpreviewwins(unsigned int n, Monitor *m, unsigned int gappo, unsigned int
                         GC gc = XCreateGC(dpy, c->preview.win, 0, NULL);
                         XPutImage(dpy, c->preview.win, gc, c->preview.scaled_image, 0, 0, 0, 0,
                                   c->preview.scaled_image->width, c->preview.scaled_image->height);
+                        XFreeGC(dpy, gc);
                 }
         }
 }

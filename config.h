@@ -23,16 +23,16 @@ static const char* fonts[] = {
     "Symbols Nerd Font:style=medium:size=13",
     "monospace:size=13",
 };
-static const char* colors[][3] = { /* 颜色设置 ColFg, ColBg, ColBorder */
-    [SchemeNorm]      = { "#a89984", "#282828", "#282828" },
-    [SchemeSel]       = { "#fbf1c7", "#282828", "#fbf1c7" },
-    [SchemeSelGlobal] = { "#fbf1c7", "#282828", "#fbf1c7" },
-    [SchemeHid]       = { "#a89984", "#282828", NULL },
-    [SchemeSystray]   = { NULL, "#282828", NULL },
-    [SchemeUnderline] = { "#fabd2f", NULL, NULL },
-    [SchemeNormTag]   = { "#bbbbbb", "#282828", NULL },
-    [SchemeSelTag]    = { "#eeeeee", "#282828", NULL },
-    [SchemeBarEmpty]  = { NULL, "#282828", NULL },
+static const char* colors[][3] = {//ColFg,    ColBg,     ColBorder
+    [SchemeNorm]               = { "#a89984", "#282828", "#282828" },
+    [SchemeSel]                = { "#fbf1c7", "#282828", "#fbf1c7" },
+    [SchemeSelGlobal]          = { "#fbf1c7", "#282828", "#fbf1c7" },
+    [SchemeHid]                = { "#a89984", "#282828", NULL },
+    [SchemeSystray]            = { NULL,      "#282828", NULL },
+    [SchemeUnderline]          = { "#fabd2f", NULL,      NULL },
+    [SchemeNormTag]            = { "#bbbbbb", "#282828", NULL },
+    [SchemeSelTag]             = { "#eeeeee", "#282828", NULL },
+    [SchemeBarEmpty]           = { NULL,      "#282828", NULL },
 };
 
 /* 自定义脚本位置 */
@@ -72,10 +72,8 @@ static const Rule rules[] = {
     { NULL,                  NULL,          "保存文件",    0,         1,          0,        0,          -1,      0}, // 保存文件            浮动
     { NULL,                  NULL,          "打开文件",    0,         1,          0,        0,          -1,      0}, // 打开文件            浮动
     { NULL,                  NULL,          "图片查看器",  0,         1,          0,        0,          -1,      0}, // qq图片查看器        浮动
-    { "wechat",              NULL,          "预览",        0,         1,          0,        1,          -1,      0}, // 微信图片查看器      浮动
-    { "wechat",              NULL,          "朋友圈",      0,         1,          0,        0,          -1,      0}, // 微信朋友圈          浮动
-    { "wechat",              NULL,          "笔记",        0,         1,          0,        0,          -1,      0}, // 微信笔记            浮动
-    { "wechat",              NULL,          NULL,          0,         0,          0,        1,          -1,      0}, // 微信
+    { NULL,                  NULL,          "图片和视频",  0,         1,          0,        1,          -1,      0}, // 微信图片查看器      浮动
+    { NULL,                  NULL,          "朋友圈",      0,         1,          0,        0,          -1,      0}, // 微信朋友圈          浮动
     { "wpsoffice",           NULL,          NULL,          0,         0,          0,        1,          -1,      0}, // wps
     { "wpsoffice",           NULL,          "wpp",         0,         1,          0,        1,          -1,      0}, // wps ppt字体         浮动
     { "wpsoffice",           NULL,          "wps",         0,         1,          0,        1,          -1,      0}, // wps doc字体         浮动
@@ -150,21 +148,22 @@ static Key keys[] = {
     { MODKEY|ControlMask,    XK_minus,       setgap,            {.i = +5} },           /* super ctrl +        窗口减小 */
     { MODKEY|ControlMask,    XK_space,       setgap,            {.i = 0} },            /* super ctrl space    窗口重置 */
 
-    { MODKEY|ControlMask,    XK_Up,          movewin,           {.ui = UP} },          /* super ctrl up       移动窗口 */
-    { MODKEY|ControlMask,    XK_Down,        movewin,           {.ui = DOWN} },        /* super ctrl down     移动窗口 */
-    { MODKEY|ControlMask,    XK_Left,        movewin,           {.ui = LEFT} },        /* super ctrl left     移动窗口 */
-    { MODKEY|ControlMask,    XK_Right,       movewin,           {.ui = RIGHT} },       /* super ctrl right    移动窗口 */
+    { MODKEY|ControlMask,    XK_h,           movewin,           {.ui = LEFT} },        /* super ctrl h        移动窗口 */
+    { MODKEY|ControlMask,    XK_j,           movewin,           {.ui = DOWN} },        /* super ctrl j        移动窗口 */
+    { MODKEY|ControlMask,    XK_k,           movewin,           {.ui = UP} },          /* super ctrl k        移动窗口 */
+    { MODKEY|ControlMask,    XK_l,           movewin,           {.ui = RIGHT} },       /* super ctrl l        移动窗口 */
     { MODKEY,                XK_c,           movecenter,        {0} },                 /* super c             移动窗口 */
 
-    { MODKEY|Mod1Mask,       XK_Up,          resizewin,         {.ui = V_REDUCE} },    /* super alt up        调整窗口 */
-    { MODKEY|Mod1Mask,       XK_Down,        resizewin,         {.ui = V_EXPAND} },    /* super alt down      调整窗口 */
-    { MODKEY|Mod1Mask,       XK_Left,        resizewin,         {.ui = H_REDUCE} },    /* super alt left      调整窗口 */
-    { MODKEY|Mod1Mask,       XK_Right,       resizewin,         {.ui = H_EXPAND} },    /* super alt right     调整窗口 */
+    { MODKEY|Mod1Mask,       XK_h,           resizewin,         {.ui = H_REDUCE} },    /* super alt h         调整窗口 */
+    { MODKEY|Mod1Mask,       XK_j,           resizewin,         {.ui = V_EXPAND} },    /* super alt j         调整窗口 */
+    { MODKEY|Mod1Mask,       XK_k,           resizewin,         {.ui = V_REDUCE} },    /* super alt k         调整窗口 */
+    { MODKEY|Mod1Mask,       XK_l,           resizewin,         {.ui = H_EXPAND} },    /* super alt l         调整窗口 */
 
     { MODKEY,                XK_h,           focusdir,          {.i = LEFT } },        /* super h             二维聚焦窗口 */
     { MODKEY,                XK_j,           focusdir,          {.i = DOWN } },        /* super j             二维聚焦窗口 */
     { MODKEY,                XK_k,           focusdir,          {.i = UP } },          /* super k             二维聚焦窗口 */
     { MODKEY,                XK_l,           focusdir,          {.i = RIGHT } },       /* super l             二维聚焦窗口 */
+
     { MODKEY|ShiftMask,      XK_h,           exchange_client,   {.i = LEFT} },         /* super shift h       二维交换窗口 (仅平铺) */
     { MODKEY|ShiftMask,      XK_j,           exchange_client,   {.i = DOWN } },        /* super shift j       二维交换窗口 (仅平铺) */
     { MODKEY|ShiftMask,      XK_k,           exchange_client,   {.i = UP } },          /* super shift k       二维交换窗口 (仅平铺) */
@@ -175,12 +174,11 @@ static Key keys[] = {
     { MODKEY,                XK_s,                           togglescratch,     SHCMD("st -t scratchpad -c float") },       /* 打开scratch终端       */
     { MODKEY,                XK_Return,                      spawn,             SHCMD("kitty") },                           /* 打开kitty终端         */
     { MODKEY|ShiftMask,      XK_Return,                      spawn,             SHCMD("st") },                              /* 打开st终端            */
-    { MODKEY,                XK_space,                       spawn,             SHCMD("~/.config/rofi/launcher.sh") },      /* rofi                  */
+    { MODKEY,                XK_space,                       spawn,             SHCMD("$DWM/scripts/call_rofi.sh drun") },  /* rofi                  */
     { MODKEY,                XK_Page_Up,                     spawn,             SHCMD("$DWM/scripts/set_vol.sh up") },      /* 音量加                */
     { MODKEY,                XK_Page_Down,                   spawn,             SHCMD("$DWM/scripts/set_vol.sh down") },    /* 音量减                */
     { MODKEY|ShiftMask,      XK_Right,                       spawn,             SHCMD("$DWM/scripts/backlight.sh up") },    /* 亮度加                */
     { MODKEY|ShiftMask,      XK_Left,                        spawn,             SHCMD("$DWM/scripts/backlight.sh down") },  /* 亮度减                */
-    { MODKEY|Mod1Mask,       XK_l,                           spawn,             SHCMD("$DWM/scripts/lock.sh") },            /* 锁屏                  */
 
     /* super key : 跳转到对应tag (可附加一条命令 若目标目录无窗口，则执行该命令) */
     /* super shift key : 将聚焦窗口移动到对应tag */
@@ -211,12 +209,12 @@ static Button buttons[] = {
     { ClkTagBar,           0,               Button4,          viewtoleft,    {0} },  // 鼠标滚轮上  |  tag          |  向前切换tag
     { ClkTagBar,           0,               Button5,          viewtoright,   {0} },  // 鼠标滚轮下  |  tag          |  向后切换tag
     /* 点击状态栏操作 */
-    { ClkStatusText,       0,               Button1,          clickstatusbar,{0} },  // 左键        |  点击状态栏   |  根据状态栏的信号执行 ~/scripts/statusbar/statusbar $signal L
-    { ClkStatusText,       0,               Button2,          clickstatusbar,{0} },  // 中键        |  点击状态栏   |  根据状态栏的信号执行 ~/scripts/statusbar/statusbar $signal M
-    { ClkStatusText,       0,               Button3,          clickstatusbar,{0} },  // 右键        |  点击状态栏   |  根据状态栏的信号执行 ~/scripts/statusbar/statusbar $signal R
-    { ClkStatusText,       0,               Button4,          clickstatusbar,{0} },  // 鼠标滚轮上  |  状态栏       |  根据状态栏的信号执行 ~/scripts/statusbar/statusbar $signal U
-    { ClkStatusText,       0,               Button5,          clickstatusbar,{0} },  // 鼠标滚轮下  |  状态栏       |  根据状态栏的信号执行 ~/scripts/statusbar/statusbar $signal D
+    { ClkStatusText,       0,               Button1,          clickstatusbar,{0} },  // 左键        |  点击状态栏   |  根据状态栏的信号执行 dwm_statusbar $signal L
+    { ClkStatusText,       0,               Button2,          clickstatusbar,{0} },  // 中键        |  点击状态栏   |  根据状态栏的信号执行 dwm_statusbar $signal M
+    { ClkStatusText,       0,               Button3,          clickstatusbar,{0} },  // 右键        |  点击状态栏   |  根据状态栏的信号执行 dwm_statusbar $signal R
+    { ClkStatusText,       0,               Button4,          clickstatusbar,{0} },  // 鼠标滚轮上  |  状态栏       |  根据状态栏的信号执行 dwm_statusbar $signal U
+    { ClkStatusText,       0,               Button5,          clickstatusbar,{0} },  // 鼠标滚轮下  |  状态栏       |  根据状态栏的信号执行 dwm_statusbar $signal D
     /* 点击bar空白处 */
-    { ClkBarEmpty,         0,               Button1,          spawn, SHCMD("~/scripts/call_rofi.sh window") },        // 左键        |  bar空白处    |  rofi 执行 window
-    { ClkBarEmpty,         0,               Button3,          spawn, SHCMD("~/scripts/call_rofi.sh drun") },          // 右键        |  bar空白处    |  rofi 执行 drun
+    { ClkBarEmpty,         0,               Button1,          spawn, SHCMD("$DWM/scripts/call_rofi.sh window") },        // 左键        |  bar空白处    |  rofi 执行 window
+    { ClkBarEmpty,         0,               Button3,          spawn, SHCMD("$DWM/scripts/call_rofi.sh run") },           // 右键        |  bar空白处    |  rofi 执行 drun
 };

@@ -12,6 +12,7 @@ auto() {
 
 case "$1" in
 same) xrandr --output ${default_screen} --same-as --output ${output_screen} --auto ;;
-up) xrandr --output ${output_screen} --primary --auto --above ${default_screen} ;;
+up) xrandr --output ${default_screen} --primary --auto --rotate right --above ${output_screen} ;;
+left) xrandr --output ${default_screen} --auto --rotate right --left-of ${output_screen} ;;
 *) auto ;;
 esac
