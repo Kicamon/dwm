@@ -3,3 +3,6 @@ statusbar/packages/*
 statusbar/statusbar
 statusbar/statusbar.h
 scripts/autostart.sh
+
+/build/
+/compile_commands.json
