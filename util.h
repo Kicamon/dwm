@@ -10,6 +10,7 @@
 #define BETWEEN(X, A, B)        ((A) <= (X) && (X) <= (B))
 
 void die(const char *fmt, ...);
+const char *dwmroot(void);
 void *ecalloc(size_t nmemb, size_t size);
 unsigned int get_tag_bit_position(unsigned int num);
 

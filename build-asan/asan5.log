@@ -1,0 +1,67 @@
+sh: 行 1: /tmp/nonexistent/scripts/autostart.sh: 没有那个文件或目录
+=================================================================
+==3874928==ERROR: AddressSanitizer: heap-use-after-free on address 0x7d03117f6bd8 at pc 0x556abd20ef95 bp 0x7ffe1df5bd70 sp 0x7ffe1df5bd60
+READ of size 8 at 0x7d03117f6bd8 thread T0
+    #0 0x556abd20ef94 in restorewin /home/KicamonIce/.config/dwm/dwm.c:2728
+    #1 0x556abd1fdfec in keypress /home/KicamonIce/.config/dwm/dwm.c:1660
+    #2 0x556abd2081c2 in run /home/KicamonIce/.config/dwm/dwm.c:2281
+    #3 0x556abd21e062 in main /home/KicamonIce/.config/dwm/dwm.c:3968
+    #4 0x7fc312c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #5 0x7fc312c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #6 0x556abd1eaa54 in _start (/home/KicamonIce/.config/dwm/build-asan/dwm+0x9a54) (BuildId: 3d529431a6bb1c6b6ea785540d13694f11dd2952)
+
+0x7d03117f6bd8 is located 408 bytes inside of 440-byte region [0x7d03117f6a40,0x7d03117f6bf8)
+freed by thread T0 here:
+    #0 0x7fc31312ae91  (/usr/lib/libasan.so.8+0x12ae91) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+    #1 0x556abd20ff82 in unmanage /home/KicamonIce/.config/dwm/dwm.c:2822
+    #2 0x556abd1f6f10 in destroynotify /home/KicamonIce/.config/dwm/dwm.c:966
+    #3 0x556abd2081c2 in run /home/KicamonIce/.config/dwm/dwm.c:2281
+    #4 0x556abd21e062 in main /home/KicamonIce/.config/dwm/dwm.c:3968
+    #5 0x7fc312c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #6 0x7fc312c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #7 0x556abd1eaa54 in _start (/home/KicamonIce/.config/dwm/build-asan/dwm+0x9a54) (BuildId: 3d529431a6bb1c6b6ea785540d13694f11dd2952)
+
+previously allocated by thread T0 here:
+    #0 0x7fc31312bea9 in calloc (/usr/lib/libasan.so.8+0x12bea9) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+    #1 0x556abd21e0de in ecalloc /home/KicamonIce/.config/dwm/util.c:12
+    #2 0x556abd1feace in manage /home/KicamonIce/.config/dwm/dwm.c:1725
+    #3 0x556abd20061a in maprequest /home/KicamonIce/.config/dwm/dwm.c:1818
+    #4 0x556abd2081c2 in run /home/KicamonIce/.config/dwm/dwm.c:2281
+    #5 0x556abd21e062 in main /home/KicamonIce/.config/dwm/dwm.c:3968
+    #6 0x7fc312c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #7 0x7fc312c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #8 0x556abd1eaa54 in _start (/home/KicamonIce/.config/dwm/build-asan/dwm+0x9a54) (BuildId: 3d529431a6bb1c6b6ea785540d13694f11dd2952)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/KicamonIce/.config/dwm/dwm.c:2728 in restorewin
+Shadow bytes around the buggy address:
+  0x7d03117f6900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7d03117f6980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa
+  0x7d03117f6a00: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x7d03117f6a80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7d03117f6b00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+=>0x7d03117f6b80: fd fd fd fd fd fd fd fd fd fd fd[fd]fd fd fd fa
+  0x7d03117f6c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7d03117f6c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7d03117f6d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7d03117f6d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7d03117f6e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3874928==ABORTING

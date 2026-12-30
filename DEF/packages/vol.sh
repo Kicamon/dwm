@@ -1,65 +1,30 @@
 #!/usr/bin/env bash
-# VOL 音量脚本
-# 本脚本需要你自行修改音量获取命令
-# 例如我使用的是 pipewire
-#
-# $ pactl list sinks | grep RUNNING -A 8
-#         State: RUNNING
-#         Name: bluez_output.88_C9_E8_14_2A_72.1
-#         Description: WH-1000XM4
-#         Driver: PipeWire
-#         Sample Specification: float32le 2ch 48000Hz
-#         Channel Map: front-left,front-right
-#         Owner Module: 4294967295
-# 静音 -> Mute: no
-# 音量 -> Volume: front-left: 13183 /  20% / -41.79 dB,   front-right: 13183 /  20% / -41.79 dB
-
-tempfile=~/.config/dwm/statusbar/temp
-update() {
-	sink=$(pactl info | grep 'Default Sink' | awk '{print $3}')
-	if [ "$sink" = "" ]; then sink=$(pactl info | grep '默认音频入口' | awk -F'：' '{print $2}'); fi
-	volunmuted=$(pactl list sinks | grep $sink -A 6 | sed -n '7p' | grep '静音：否')
-	vol_text=$(pactl list sinks | grep $sink -A 7 | sed -n '8p' | awk '{printf int($4)}')
-	if [ "$LANG" != "zh_CN.UTF-8" ]; then
-		volunmuted=$(pactl list sinks | grep $sink -A 6 | sed -n '7p' | grep 'Mute: no')
-		vol_text=$(pactl list sinks | grep $sink -A 7 | sed -n '8p' | awk '{printf int($5)}')
-	fi
-	if [ ! "$volunmuted" ]; then
-		vol_text="--"
-		vol_icon=""
-	elif [ "$vol_text" -eq 0 ]; then
-		vol_text="00"
-		vol_icon=""
-	elif [ "$vol_text" -lt 10 ]; then
-		vol_icon=""
-		vol_text=0$vol_text
-	elif [ "$vol_text" -le 50 ]; then
-		vol_icon=""
-	else vol_icon=""; fi
-}
+set -eo pipefail
+DWM=${DWM:-${XDG_CONFIG_HOME:-$HOME/.config}/dwm}
 
 notify() {
-	update
-	notify-send -r 9527 -h int:value:$vol_text -h string:hlcolor:#dddddd "$vol_icon  Volume"
+	local mute volume icon
+	mute=$(LC_ALL=C pactl get-sink-mute @DEFAULT_SINK@)
+	if [[ $mute == 'Mute: yes' ]]; then
+		volume=0
+		icon=""
+	else
+		volume=$(LC_ALL=C pactl get-sink-volume @DEFAULT_SINK@ | awk '
+			!found && match($0, /[0-9]+%/) { print substr($0, RSTART, RLENGTH - 1); found = 1 }
+			END { if (!found) exit 1 }')
+		if (( volume == 0 )); then icon=""
+		elif (( volume <= 50 )); then icon=""
+		else icon=""; fi
+	fi
+	notify-send -r 9527 -h "int:value:$volume" -h string:hlcolor:#dddddd "$icon  Volume"
 }
 
-click() {
-	case "$1" in
-	L) notify ;;                                    # 仅通知
-	R) pactl set-sink-mute @DEFAULT_SINK@ toggle ;; # 切换静音
-	U)
-		pactl set-sink-volume @DEFAULT_SINK@ +5%
-		notify
-		;; # 音量加
-	D)
-		pactl set-sink-volume @DEFAULT_SINK@ -5%
-		notify
-		;; # 音量减
-	esac
-	touch $tempfile
-}
-
-case "$1" in
-click) click $2 ;;
-notify) notify ;;
+case "$1:${2:-}" in
+notify:|click:L) notify; exit ;;
+click:R) pactl set-sink-mute @DEFAULT_SINK@ toggle ;;
+click:U) pactl set-sink-volume @DEFAULT_SINK@ +5% ;;
+click:D) pactl set-sink-volume @DEFAULT_SINK@ -5% ;;
+*) exit 0 ;;
 esac
+touch -- "$DWM/statusbar/temp"
+if [[ $2 != R ]]; then notify; fi

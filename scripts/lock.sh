@@ -1,20 +1,21 @@
 #!/bin/bash
+set -euo pipefail
 
 lock_dir="$HOME/.local/share/lock"
 wallpaper="$lock_dir/bg.png"
 userpic="$lock_dir/pp.png"
 final_bg="$lock_dir/final-bg.png"
 
-fullname=$(getent passwd $USER | cut -d ":" -f 5 | cut -d "," -f 1)
-full_alias="${fullname} (${USER})"
-if [[ -n $fullname ]]; then
-	full_alias="${fullname} (${USER})"
-else
-	full_alias=$USER
+if [[ ! -s $final_bg && (! -f $userpic || ! -f $wallpaper) ]]; then
+	mkdir -p -- "$lock_dir"
+	echo "将头像(pp.png)和背景图片(bg.png)存入到${lock_dir}中" >&2
+	exit 1
 fi
 
-width=$(xrandr --query | grep ' connected' | grep -o '[0-9][0-9]*x[0-9][0-9]*[^ ]*' | sed -r 's/^[^0-9]*([0-9]+x[0-9]+).*$/\1/' | cut -d "x" -f 1 | head -n1)
-height=$(xrandr --query | grep ' connected' | grep -o '[0-9][0-9]*x[0-9][0-9]*[^ ]*' | sed -r 's/^[^0-9]*([0-9]+x[0-9]+).*$/\1/' | cut -d "x" -f 2 | head -n1)
+user=${USER:-$(id -un)}
+fullname=$(getent passwd "$user" | cut -d: -f5 | cut -d, -f1) || fullname=
+full_alias=$user
+if [[ -n $fullname ]]; then full_alias="$fullname ($user)"; fi
 
 fg_color=fefefeff
 wrong_color=f82a11aa
@@ -22,6 +23,13 @@ highlight_color=39393999
 verif_color=fefefe66
 
 process_images() {
+	local resolution width height
+	resolution=$(xrandr --query | awk '$2 == "connected" && !found && match($0, /[0-9]+x[0-9]+[+-]/) {
+		print substr($0, RSTART, RLENGTH - 1); found = 1
+	}')
+	[[ $resolution =~ ^([1-9][0-9]*)x([1-9][0-9]*)$ ]] || { echo "未检测到显示器分辨率" >&2; exit 1; }
+	width=${BASH_REMATCH[1]}
+	height=${BASH_REMATCH[2]}
 	local cropuser="$lock_dir/user-crop.png"
 	convert "$userpic" -resize 100x100 -gravity Center \( \
 		-size 100x100 xc:Black \
@@ -33,23 +41,19 @@ process_images() {
 	convert "$wallpaper" -resize ${width}x -gravity center -crop ${width}x${height}+0+0 +repage \
 		-filter Gaussian -blur 0x8 "$bg_blur"
 
-	local final_bg="$lock_dir/final-bg.png"
 	convert "$bg_blur" \
 		\( "$cropuser" -resize 120x140 \) \
 		-gravity center -geometry +0-100 -compose over -composite "$final_bg"
 }
 
-if [[ ! -d ${lock_dir} ]]; then
-  mkdir -p ${lock_dir}
-  echo "将头像(pp.png)和背景图片(bg.png)存入到${lock_dir}中"
-  return
+if [[ ! -s $final_bg ]]; then
+	trap 'rm -f -- "$final_bg"' EXIT
+	process_images
+	trap - EXIT
 fi
+[[ -f $final_bg && -s $final_bg && -r $final_bg ]] || { echo "锁屏背景不可用: $final_bg" >&2; exit 1; }
 
-if [[ ! -f ${final_bg} ]]; then
-  process_images
-fi
-
-i3lock -n --force-clock -i "$final_bg" \
+exec i3lock -n --force-clock -i "$final_bg" \
 	--ind-pos="w/2:h/2+40" \
 	--greeter-pos="w/2:h/2+120" \
 	--time-pos="w-100:h-70" \

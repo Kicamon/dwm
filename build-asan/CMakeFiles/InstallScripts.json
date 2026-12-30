@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/KicamonIce/.config/dwm/build-asan/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

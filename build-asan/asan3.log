@@ -1,0 +1,2 @@
+sh: 行 1: /nonexistent/scripts/autostart.sh: 没有那个文件或目录
+/bin/sh: 行 1: /nonexistent/scripts/call_rofi.sh: 没有那个文件或目录

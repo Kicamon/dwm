@@ -1,0 +1,54 @@
+sh: 行 1: /tmp/nonexistent/scripts/autostart.sh: 没有那个文件或目录
+=================================================================
+==3873499==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7b525c9f0664 at pc 0x55ab3b122e2c bp 0x7ffd3edf1d90 sp 0x7ffd3edf1d80
+WRITE of size 1 at 0x7b525c9f0664 thread T0
+    #0 0x55ab3b122e2b in clickstatusbar /home/KicamonIce/.config/dwm/dwm.c:1291
+    #1 0x55ab3b11bce5 in buttonpress /home/KicamonIce/.config/dwm/dwm.c:695
+    #2 0x55ab3b1311c2 in run /home/KicamonIce/.config/dwm/dwm.c:2281
+    #3 0x55ab3b147062 in main /home/KicamonIce/.config/dwm/dwm.c:3968
+    #4 0x7f525f027780  (/usr/lib/libc.so.6+0x27780) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #5 0x7f525f0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #6 0x55ab3b113a54 in _start (/home/KicamonIce/.config/dwm/build-asan/dwm+0x9a54) (BuildId: 3d529431a6bb1c6b6ea785540d13694f11dd2952)
+
+Address 0x7b525c9f0664 is located in stack of thread T0 at offset 100 in frame
+    #0 0x55ab3b1229c2 in clickstatusbar /home/KicamonIce/.config/dwm/dwm.c:1248
+
+  This frame has 3 object(s):
+    [48, 64) 'tv' (line 1253)
+    [80, 100) 'signal' (line 1263) <== Memory access at offset 100 overflows this variable
+    [144, 244) 'text' (line 1264)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/KicamonIce/.config/dwm/dwm.c:1291 in clickstatusbar
+Shadow bytes around the buggy address:
+  0x7b525c9f0380: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b525c9f0400: f1 f1 f1 f1 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b525c9f0480: 00 00 00 00 00 00 00 00 00 00 00 00 f3 f3 f3 f3
+  0x7b525c9f0500: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b525c9f0580: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+=>0x7b525c9f0600: f1 f1 f1 f1 f1 f1 00 00 f2 f2 00 00[04]f2 f2 f2
+  0x7b525c9f0680: f2 f2 00 00 00 00 00 00 00 00 00 00 00 00 04 f3
+  0x7b525c9f0700: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b525c9f0780: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b525c9f0800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b525c9f0880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3873499==ABORTING

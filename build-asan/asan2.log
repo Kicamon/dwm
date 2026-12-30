@@ -1,0 +1,201 @@
+You must install or update .NET to run this application.
+
+App: /usr/lib/opentabletdriver/OpenTabletDriver.Daemon
+Architecture: x64
+Framework: 'Microsoft.NETCore.App', version '10.0.0' (x64)
+.NET location: /usr/share/dotnet
+
+The following frameworks were found:
+  8.0.34 at [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+  11.0.1 at [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+
+Learn more:
+https://aka.ms/dotnet/app-launch-failed
+
+To install missing framework, download:
+https://aka.ms/dotnet-core-applaunch?framework=Microsoft.NETCore.App&framework_version=10.0.0&arch=x64&rid=arch-x64&os=arch
+MESSAGE: Using legacy offset syntax NxN, you should switch to the new syntax (N, N)
+WARNING: Setting notification_height in section global doesn't exist
+WARNING: Setting startup_notification in section global doesn't exist
+WARNING: Setting verbosity in section global doesn't exist
+WARNING: Section shortcuts is deprecated.
+Settings in the shortcuts sections have been moved to the global section.
+Alternatively you can bind shortcuts in your window manager to dunstctl commands. For that, see the manual for dunstctl.
+Ignoring this section.
+I2026-12-28 21:40:22.267957 instance.cpp:693] Starting fcitx5 5.1.25
+I2026-12-28 21:40:22.272868 instance.cpp:1512] Override Enabled Addons: {}
+I2026-12-28 21:40:22.272902 instance.cpp:1513] Override Disabled Addons: {}
+CRITICAL: [dbus_cb_name_lost:1427] Cannot acquire 'org.freedesktop.Notifications': Name is acquired by 'dunst' with PID '827'.
+E2026-12-28 21:40:22.275488 waylandmodule.cpp:266] Failed to open wayland connection
+I2026-12-28 21:40:22.275525 addonmanager.cpp:208] Loaded addon wayland
+I2026-12-28 21:40:22.277230 xcbconnection.cpp:198] Connecting to X11 display, display name::92.
+I2026-12-28 21:40:22.277363 addonmanager.cpp:208] Loaded addon xcb
+I2026-12-28 21:40:22.278573 addonmanager.cpp:208] Loaded addon quickphrase
+I2026-12-28 21:40:22.282024 addonmanager.cpp:208] Loaded addon clipboard
+I2026-12-28 21:40:22.282263 addonmanager.cpp:208] Loaded addon imselector
+I2026-12-28 21:40:22.283072 keyboard.cpp:229] Attempting to load keyboard from: ["/usr/share/xkeyboard-config-2"] Rule: evdev
+I2026-12-28 21:40:22.286653 addonmanager.cpp:208] Loaded addon keyboard
+I2026-12-28 21:40:22.286869 addonmanager.cpp:208] Loaded addon waylandim
+I2026-12-28 21:40:22.287012 addonmanager.cpp:208] Loaded addon unicode
+I2026-12-28 21:40:22.287318 addonmanager.cpp:208] Loaded addon pinyinhelper
+E2026-12-28 21:40:22.287976 sharedlibraryloader.cpp:132] Failed to create addon: dbus Unable to request dbus name. Is there another fcitx already running?
+I2026-12-28 21:40:22.287991 addonmanager.cpp:204] Could not load addon dbus
+I2026-12-28 21:40:22.288024 addonmanager.cpp:312] Unloading addon pinyinhelper
+I2026-12-28 21:40:22.288038 addonmanager.cpp:312] Unloading addon unicode
+I2026-12-28 21:40:22.288049 addonmanager.cpp:312] Unloading addon waylandim
+I2026-12-28 21:40:22.288059 addonmanager.cpp:312] Unloading addon keyboard
+I2026-12-28 21:40:22.288171 addonmanager.cpp:312] Unloading addon imselector
+I2026-12-28 21:40:22.288186 addonmanager.cpp:312] Unloading addon clipboard
+I2026-12-28 21:40:22.288213 addonmanager.cpp:312] Unloading addon quickphrase
+I2026-12-28 21:40:22.288398 addonmanager.cpp:312] Unloading addon xcb
+I2026-12-28 21:40:22.288517 addonmanager.cpp:312] Unloading addon wayland
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 0
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 2
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 3
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 4
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 5
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 6
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 8
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 9
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 10
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 11
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 12
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 13
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 14
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 15
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 15
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 16
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 1
+virtual QVariant Qt6CTPlatformTheme::themeHint(QPlatformTheme::ThemeHint) const
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 0
+Xfce 电源管理器: 另一个电源管理器已在运行
+[ 2026年12月28日 21:40:22.321 glx_init ERROR ] Failed to enable vsync.
+Fontconfig warning: We will not regenerate the cache because some cache files were generated by a newer version (0x2012001) of Fontconfig. Please regenerate the cache with the latest version of Fontconfig to avoid any unexpected behavior. (current version: 0x2011001)
+=================================================================
+==3867709==ERROR: AddressSanitizer: global-buffer-overflow on address 0x55cd538b3600 at pc 0x55cd53881ea2 bp 0x7fff7bed3310 sp 0x7fff7bed3300
+READ of size 1 at 0x55cd538b3600 thread T0
+    #0 0x55cd53881ea1 in clickstatusbar /home/KicamonIce/.config/dwm/dwm.c:1298
+    #1 0x55cd5387ace5 in buttonpress /home/KicamonIce/.config/dwm/dwm.c:695
+    #2 0x55cd538901c2 in run /home/KicamonIce/.config/dwm/dwm.c:2281
+    #3 0x55cd538a6062 in main /home/KicamonIce/.config/dwm/dwm.c:3968
+    #4 0x7f5bbb427780  (/usr/lib/libc.so.6+0x27780) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #5 0x7f5bbb4278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #6 0x55cd53872a54 in _start (/home/KicamonIce/.config/dwm/build-asan/dwm+0x9a54) (BuildId: 3d529431a6bb1c6b6ea785540d13694f11dd2952)
+
+0x55cd538b3600 is located 0 bytes after global variable 'stext' defined in '/home/KicamonIce/.config/dwm/dwm.c:385:13' (0x55cd538b3200) of size 1024
+0x55cd538b3600 is located 32 bytes before global variable 'screen' defined in '/home/KicamonIce/.config/dwm/dwm.c:386:12' (0x55cd538b3620) of size 4
+SUMMARY: AddressSanitizer: global-buffer-overflow /home/KicamonIce/.config/dwm/dwm.c:1298 in clickstatusbar
+Shadow bytes around the buggy address:
+  0x55cd538b3380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x55cd538b3400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x55cd538b3480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x55cd538b3500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x55cd538b3580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x55cd538b3600:[f9]f9 f9 f9 04 f9 f9 f9 f9 f9 f9 f9 04 f9 f9 f9
+  0x55cd538b3680: f9 f9 f9 f9 04 f9 f9 f9 f9 f9 f9 f9 04 f9 f9 f9
+  0x55cd538b3700: f9 f9 f9 f9 04 f9 f9 f9 f9 f9 f9 f9 04 f9 f9 f9
+  0x55cd538b3780: f9 f9 f9 f9 04 f9 f9 f9 f9 f9 f9 f9 04 f9 f9 f9
+  0x55cd538b3800: f9 f9 f9 f9 00 f9 f9 f9 f9 f9 f9 f9 04 f9 f9 f9
+  0x55cd538b3880: f9 f9 f9 f9 00 00 00 00 f9 f9 f9 f9 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3867709==ABORTING
+[ 2026年12月28日 21:40:23.240 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.240 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.240 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.240 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.255 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.255 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.255 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.255 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.267 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.267 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.267 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.267 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.274 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.274 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.274 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.274 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.288 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.288 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.288 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.288 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.291 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.291 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.291 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.291 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.300 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.300 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.300 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.300 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.307 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.307 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.307 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.307 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.316 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.316 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.316 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.316 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.322 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.322 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.322 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.322 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.329 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.329 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.329 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.329 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.338 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.338 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.338 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.338 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.345 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.345 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.345 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.345 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.351 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.351 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.351 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.351 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.361 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.361 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.361 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.361 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.371 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.371 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.371 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.371 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.377 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.378 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.378 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.378 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.391 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.391 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.391 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.391 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.398 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.398 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.398 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.398 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.410 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.410 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000d ((null))
+[ 2026年12月28日 21:40:23.410 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.410 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.419 win_set_flags ERROR ] Flags set on a destroyed window 0x0020000e ((null))
+[ 2026年12月28日 21:40:23.419 win_clear_flags WARN ] Flags cleared on a destroyed window 0x0020000e ((null))

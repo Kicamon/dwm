@@ -1,11 +1,8 @@
 #!/bin/bash
-
-tempfile=$DWM/statusbar/temp
-
-case $1 in
-up) pactl set-sink-volume @DEFAULT_SINK@ +5% ;;
-down) pactl set-sink-volume @DEFAULT_SINK@ -5% ;;
+DWM=${DWM:-${XDG_CONFIG_HOME:-$HOME/.config}/dwm}
+case "$1" in
+up) button=U ;;
+down) button=D ;;
+*) exit 2 ;;
 esac
-
-touch $tempfile
-bash $DWM/statusbar/packages/vol.sh notify
+exec "$DWM/statusbar/packages/vol.sh" click "$button"

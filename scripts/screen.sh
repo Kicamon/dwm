@@ -11,7 +11,7 @@ auto() {
 }
 
 case "$1" in
-same) xrandr --output ${default_screen} --same-as --output ${output_screen} --auto ;;
+same) xrandr --output "$default_screen" --auto --same-as "$output_screen" --output "$output_screen" --auto ;;
 up) xrandr --output ${default_screen} --primary --auto --rotate right --above ${output_screen} ;;
 left) xrandr --output ${default_screen} --auto --rotate right --left-of ${output_screen} ;;
 *) auto ;;

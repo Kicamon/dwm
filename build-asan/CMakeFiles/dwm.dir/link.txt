@@ -1,0 +1,1 @@
+/usr/bin/cc -fsanitize=address -fno-omit-frame-pointer -g -g -fsanitize=address -Wl,--dependency-file=CMakeFiles/dwm.dir/link.d CMakeFiles/dwm.dir/drw.c.o CMakeFiles/dwm.dir/dwm.c.o CMakeFiles/dwm.dir/util.c.o -o dwm  /usr/lib/libXinerama.so /usr/lib/libXft.so /usr/lib/libfontconfig.so /usr/lib/libXrender.so /usr/lib/libX11.so

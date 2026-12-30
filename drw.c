@@ -1,6 +1,7 @@
 /* See LICENSE file for copyright and license details. */
 #include <X11/Xft/Xft.h>
 #include <X11/Xlib.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -60,9 +61,9 @@ Drw *drw_create(Display *dpy, int screen, Window root, unsigned int w, unsigned 
         drw->dpy = dpy;
         drw->screen = screen;
         drw->root = root;
-        drw->w = w;
-        drw->h = h;
-        drw->drawable = XCreatePixmap(dpy, root, w, h, DefaultDepth(dpy, screen));
+        drw_resize(drw, w, h);
+        if (!drw->drawable)
+                die("cannot create drawing pixmap");
         drw->gc = XCreateGC(dpy, root, 0, NULL);
         XSetLineAttributes(dpy, drw->gc, 1, LineSolid, CapButt, JoinMiter);
 
@@ -70,15 +71,18 @@ Drw *drw_create(Display *dpy, int screen, Window root, unsigned int w, unsigned 
 }
 
 void drw_resize(Drw *drw, unsigned int w, unsigned int h) {
-        if (!drw)
-                return;
+        Pixmap drawable;
 
-        drw->w = w;
-        drw->h = h;
+        if (!drw || !w || !h)
+                return;
+        drawable = XCreatePixmap(drw->dpy, drw->root, w, h, DefaultDepth(drw->dpy, drw->screen));
+        if (!drawable)
+                return;
         if (drw->drawable)
                 XFreePixmap(drw->dpy, drw->drawable);
-        drw->drawable =
-                XCreatePixmap(drw->dpy, drw->root, w, h, DefaultDepth(drw->dpy, drw->screen));
+        drw->drawable = drawable;
+        drw->w = w;
+        drw->h = h;
 }
 
 void drw_free(Drw *drw) {
@@ -114,6 +118,7 @@ static Fnt *xfont_create(Drw *drw, const char *fontname, FcPattern *fontpattern)
                 }
         } else if (fontpattern) {
                 if (!(xfont = XftFontOpenPattern(drw->dpy, fontpattern))) {
+                        FcPatternDestroy(fontpattern);
                         fprintf(stderr, "error, cannot load font from pattern.\n");
                         return NULL;
                 }
@@ -162,13 +167,10 @@ void drw_fontset_free(Fnt *font) {
         }
 }
 
-void drw_clr_create(Drw *drw, Clr *dest, const char *clrname) {
-        if (!drw || !dest || !clrname)
-                return;
-
-        if (!XftColorAllocName(drw->dpy, DefaultVisual(drw->dpy, drw->screen),
-                               DefaultColormap(drw->dpy, drw->screen), clrname, dest))
-                die("error, cannot allocate color '%s'", clrname);
+int drw_clr_create(Drw *drw, Clr *dest, const char *clrname) {
+        return drw && dest && clrname &&
+               XftColorAllocName(drw->dpy, DefaultVisual(drw->dpy, drw->screen),
+                                 DefaultColormap(drw->dpy, drw->screen), clrname, dest);
 }
 
 void drw_clr_free(Drw *drw, Clr *clr) {
@@ -178,8 +180,7 @@ void drw_clr_free(Drw *drw, Clr *clr) {
                      DefaultColormap(drw->dpy, drw->screen), clr);
 }
 
-/* Wrapper to create color schemes. The caller has to call free(3) on the
- * returned color scheme when done using it. */
+/* Release each non-NULL entry with drw_clr_free before freeing the scheme. */
 Clr *drw_scm_create(Drw *drw, const char *clrnames[], size_t clrcount) {
         size_t i;
         Clr *ret;
@@ -189,7 +190,8 @@ Clr *drw_scm_create(Drw *drw, const char *clrnames[], size_t clrcount) {
                 return NULL;
 
         for (i = 0; i < clrcount; i++)
-                drw_clr_create(drw, &ret[i], clrnames[i]);
+                if (clrnames[i] && !drw_clr_create(drw, &ret[i], clrnames[i]))
+                        die("error, cannot allocate color '%s'", clrnames[i]);
         return ret;
 }
 
@@ -237,10 +239,16 @@ int drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned in
         if (!render) {
                 w = ~w;
         } else {
+                if (!w || !h || w > INT_MAX || x > INT_MAX - (int)w)
+                        return x;
                 XSetForeground(drw->dpy, drw->gc, drw->scheme[invert ? ColFg : ColBg].pixel);
                 XFillRectangle(drw->dpy, drw->drawable, drw->gc, x, y, w, h);
+                if (w <= lpad)
+                        return x + (int)w;
                 d = XftDrawCreate(drw->dpy, drw->drawable, DefaultVisual(drw->dpy, drw->screen),
                                   DefaultColormap(drw->dpy, drw->screen));
+                if (!d)
+                        return x + (int)w;
                 x += lpad;
                 w -= lpad;
         }
@@ -275,15 +283,22 @@ int drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned in
                 if (utf8strlen) {
                         drw_font_getexts(usedfont, utf8str, utf8strlen, &ew, NULL);
                         /* shorten text if necessary */
-                        for (len = MIN(utf8strlen, sizeof(buf) - 1); len && ew > w; len--)
-                                drw_font_getexts(usedfont, utf8str, len, &ew, NULL);
+                        len = MIN((size_t)utf8strlen, sizeof(buf) - 1);
+                        while (len && ew > w) {
+                                do {
+                                        len--;
+                                } while (len && (utf8str[len] & 0xc0) == 0x80);
+                                if (len)
+                                        drw_font_getexts(usedfont, utf8str, len, &ew, NULL);
+                        }
 
                         if (len) {
                                 memcpy(buf, utf8str, len);
                                 buf[len] = '\0';
 
                                 if (render) {
-                                        ty = y + (h - usedfont->h) / 2 + usedfont->xfont->ascent;
+                                        ty = y + ((int)h - (int)usedfont->h) / 2 +
+                                             usedfont->xfont->ascent;
                                         XftDrawStringUtf8(d, &drw->scheme[invert ? ColBg : ColFg],
                                                           usedfont->xfont, x, ty, (XftChar8 *)buf,
                                                           len);
@@ -291,6 +306,8 @@ int drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned in
                                 x += ew;
                                 w -= ew;
                         }
+                        if (len < (size_t)utf8strlen || !w)
+                                break;
                 }
 
                 if (!*text) {
@@ -360,14 +377,14 @@ unsigned int drw_fontset_getwidth(Drw *drw, const char *text) {
 
 void drw_font_getexts(Fnt *font, const char *text, unsigned int len, unsigned int *w,
                       unsigned int *h) {
-        XGlyphInfo ext;
+        XGlyphInfo ext = { 0 };
 
         if (!font || !text)
                 return;
 
         XftTextExtentsUtf8(font->dpy, font->xfont, (XftChar8 *)text, len, &ext);
         if (w)
-                *w = ext.xOff;
+                *w = ext.xOff < 0 ? SHRT_MAX : ext.xOff;
         if (h)
                 *h = font->h;
 }

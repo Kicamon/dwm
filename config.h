@@ -36,7 +36,7 @@ static const char* colors[][3] = {//ColFg,    ColBg,     ColBorder
 };
 
 /* 自定义脚本位置 */
-static const char *autostartscript = "$DWM/scripts/autostart.sh";
+static const char *autostartscript = "exec \"$DWM/scripts/autostart.sh\"";
 
 /* 自定义 scratchpad instance */
 static const char scratchpadname[] = "scratchpad";
@@ -117,7 +117,7 @@ static Key keys[] = {
     { MODKEY|ShiftMask,      XK_p,           tagtoleft,         {0} },                 /* super shift left    将本窗口移动到左边tag */
     { MODKEY|ShiftMask,      XK_n,           tagtoright,        {0} },                 /* super shift right   将本窗口移动到右边tag */
 
-    { MODKEY,                XK_Tab,         previewallwin,     {0} },                 /* super tab           显示所有tag 或 跳转到聚焦窗口的tag */
+    { MODKEY,                XK_Tab,         previewallwin,     {0} },                 /* super tab           预览当前视图，回车选择，Esc 取消 */
 
     { MODKEY,                XK_comma,       setmfact,          {.f = -0.05} },        /* super ,             缩小主工作区 */
     { MODKEY,                XK_period,      setmfact,          {.f = +0.05} },        /* super .             放大主工作区 */
@@ -174,11 +174,11 @@ static Key keys[] = {
     { MODKEY,                XK_s,                           togglescratch,     SHCMD("st -t scratchpad -c float") },       /* 打开scratch终端       */
     { MODKEY,                XK_Return,                      spawn,             SHCMD("kitty") },                           /* 打开kitty终端         */
     { MODKEY|ShiftMask,      XK_Return,                      spawn,             SHCMD("st") },                              /* 打开st终端            */
-    { MODKEY,                XK_space,                       spawn,             SHCMD("$DWM/scripts/call_rofi.sh drun") },  /* rofi                  */
-    { MODKEY,                XK_Page_Up,                     spawn,             SHCMD("$DWM/scripts/set_vol.sh up") },      /* 音量加                */
-    { MODKEY,                XK_Page_Down,                   spawn,             SHCMD("$DWM/scripts/set_vol.sh down") },    /* 音量减                */
-    { MODKEY|ShiftMask,      XK_Right,                       spawn,             SHCMD("$DWM/scripts/backlight.sh up") },    /* 亮度加                */
-    { MODKEY|ShiftMask,      XK_Left,                        spawn,             SHCMD("$DWM/scripts/backlight.sh down") },  /* 亮度减                */
+    { MODKEY,                XK_space,                       spawn,             SHCMD("\"$DWM/scripts/call_rofi.sh\" drun") },  /* rofi                  */
+    { MODKEY,                XK_Page_Up,                     spawn,             SHCMD("\"$DWM/scripts/set_vol.sh\" up") },      /* 音量加                */
+    { MODKEY,                XK_Page_Down,                   spawn,             SHCMD("\"$DWM/scripts/set_vol.sh\" down") },    /* 音量减                */
+    { MODKEY|ShiftMask,      XK_Right,                       spawn,             SHCMD("\"$DWM/scripts/backlight.sh\" up") },    /* 亮度加                */
+    { MODKEY|ShiftMask,      XK_Left,                        spawn,             SHCMD("\"$DWM/scripts/backlight.sh\" down") },  /* 亮度减                */
 
     /* super key : 跳转到对应tag (可附加一条命令 若目标目录无窗口，则执行该命令) */
     /* super shift key : 将聚焦窗口移动到对应tag */
@@ -215,6 +215,6 @@ static Button buttons[] = {
     { ClkStatusText,       0,               Button4,          clickstatusbar,{0} },  // 鼠标滚轮上  |  状态栏       |  根据状态栏的信号执行 dwm_statusbar $signal U
     { ClkStatusText,       0,               Button5,          clickstatusbar,{0} },  // 鼠标滚轮下  |  状态栏       |  根据状态栏的信号执行 dwm_statusbar $signal D
     /* 点击bar空白处 */
-    { ClkBarEmpty,         0,               Button1,          spawn, SHCMD("$DWM/scripts/call_rofi.sh window") },        // 左键        |  bar空白处    |  rofi 执行 window
-    { ClkBarEmpty,         0,               Button3,          spawn, SHCMD("$DWM/scripts/call_rofi.sh run") },           // 右键        |  bar空白处    |  rofi 执行 drun
+    { ClkBarEmpty,         0,               Button1,          spawn, SHCMD("\"$DWM/scripts/call_rofi.sh\" window") },        // 左键        |  bar空白处    |  rofi 执行 window
+    { ClkBarEmpty,         0,               Button3,          spawn, SHCMD("\"$DWM/scripts/call_rofi.sh\" run") },           // 右键        |  bar空白处    |  rofi 执行 drun
 };

@@ -1,0 +1,131 @@
+=================================================================
+==3865835==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b9c45c67b39 at pc 0x55d108b75ed2 bp 0x7ffe926dea70 sp 0x7ffe926dea60
+READ of size 4 at 0x7b9c45c67b39 thread T0
+    #0 0x55d108b75ed1 in drawstatusbar /home/KicamonIce/.config/dwm/dwm.c:1179
+    #1 0x55d108b7466b in drawbar /home/KicamonIce/.config/dwm/dwm.c:1028
+    #2 0x55d108b90018 in updatestatus /home/KicamonIce/.config/dwm/dwm.c:3030
+    #3 0x55d108b82624 in propertynotify /home/KicamonIce/.config/dwm/dwm.c:2085
+    #4 0x55d108b851c2 in run /home/KicamonIce/.config/dwm/dwm.c:2281
+    #5 0x55d108b9b062 in main /home/KicamonIce/.config/dwm/dwm.c:3968
+    #6 0x7f7c47027780  (/usr/lib/libc.so.6+0x27780) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #7 0x7f7c470278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #8 0x55d108b67a54 in _start (/home/KicamonIce/.config/dwm/build-asan/dwm+0x9a54) (BuildId: 3d529431a6bb1c6b6ea785540d13694f11dd2952)
+
+0x7b9c45c67b3a is located 0 bytes after 10-byte region [0x7b9c45c67b30,0x7b9c45c67b3a)
+allocated by thread T0 here:
+    #0 0x7f7c4752c0c1 in malloc (/usr/lib/libasan.so.8+0x12c0c1) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+    #1 0x55d108b75745 in drawstatusbar /home/KicamonIce/.config/dwm/dwm.c:1120
+    #2 0x55d108b7466b in drawbar /home/KicamonIce/.config/dwm/dwm.c:1028
+    #3 0x55d108b90018 in updatestatus /home/KicamonIce/.config/dwm/dwm.c:3030
+    #4 0x55d108b82624 in propertynotify /home/KicamonIce/.config/dwm/dwm.c:2085
+    #5 0x55d108b851c2 in run /home/KicamonIce/.config/dwm/dwm.c:2281
+    #6 0x55d108b9b062 in main /home/KicamonIce/.config/dwm/dwm.c:3968
+    #7 0x7f7c47027780  (/usr/lib/libc.so.6+0x27780) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #8 0x7f7c470278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 122fad6925810f7f91e388199f13e000112db609)
+    #9 0x55d108b67a54 in _start (/home/KicamonIce/.config/dwm/build-asan/dwm+0x9a54) (BuildId: 3d529431a6bb1c6b6ea785540d13694f11dd2952)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/KicamonIce/.config/dwm/dwm.c:1179 in drawstatusbar
+Shadow bytes around the buggy address:
+  0x7b9c45c67880: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x7b9c45c67900: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x7b9c45c67980: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x7b9c45c67a00: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x7b9c45c67a80: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+=>0x7b9c45c67b00: fa fa fd fd fa fa 00[02]fa fa fa fa fa fa fa fa
+  0x7b9c45c67b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b9c45c67c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b9c45c67c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b9c45c67d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b9c45c67d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3865835==ABORTING
+You must install or update .NET to run this application.
+
+App: /usr/lib/opentabletdriver/OpenTabletDriver.Daemon
+Architecture: x64
+Framework: 'Microsoft.NETCore.App', version '10.0.0' (x64)
+.NET location: /usr/share/dotnet
+
+The following frameworks were found:
+  8.0.34 at [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+  11.0.1 at [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+
+Learn more:
+https://aka.ms/dotnet/app-launch-failed
+
+To install missing framework, download:
+https://aka.ms/dotnet-core-applaunch?framework=Microsoft.NETCore.App&framework_version=10.0.0&arch=x64&rid=arch-x64&os=arch
+MESSAGE: Using legacy offset syntax NxN, you should switch to the new syntax (N, N)
+WARNING: Setting notification_height in section global doesn't exist
+WARNING: Setting startup_notification in section global doesn't exist
+WARNING: Setting verbosity in section global doesn't exist
+WARNING: Section shortcuts is deprecated.
+Settings in the shortcuts sections have been moved to the global section.
+Alternatively you can bind shortcuts in your window manager to dunstctl commands. For that, see the manual for dunstctl.
+Ignoring this section.
+I2026-12-28 21:40:09.241029 instance.cpp:693] Starting fcitx5 5.1.25
+I2026-12-28 21:40:09.245657 instance.cpp:1512] Override Enabled Addons: {}
+I2026-12-28 21:40:09.245685 instance.cpp:1513] Override Disabled Addons: {}
+E2026-12-28 21:40:09.247811 waylandmodule.cpp:266] Failed to open wayland connection
+I2026-12-28 21:40:09.247844 addonmanager.cpp:208] Loaded addon wayland
+I2026-12-28 21:40:09.271962 xcbconnection.cpp:198] Connecting to X11 display, display name::93.
+I2026-12-28 21:40:09.272122 addonmanager.cpp:208] Loaded addon xcb
+I2026-12-28 21:40:09.273197 addonmanager.cpp:208] Loaded addon quickphrase
+I2026-12-28 21:40:09.273585 addonmanager.cpp:208] Loaded addon clipboard
+I2026-12-28 21:40:09.273705 addonmanager.cpp:208] Loaded addon imselector
+CRITICAL: [dbus_cb_name_lost:1427] Cannot acquire 'org.freedesktop.Notifications': Name is acquired by 'dunst' with PID '827'.
+I2026-12-28 21:40:09.274246 keyboard.cpp:229] Attempting to load keyboard from: ["/usr/share/xkeyboard-config-2"] Rule: evdev
+I2026-12-28 21:40:09.277292 addonmanager.cpp:208] Loaded addon keyboard
+I2026-12-28 21:40:09.277467 addonmanager.cpp:208] Loaded addon waylandim
+I2026-12-28 21:40:09.277585 addonmanager.cpp:208] Loaded addon unicode
+I2026-12-28 21:40:09.277875 addonmanager.cpp:208] Loaded addon pinyinhelper
+E2026-12-28 21:40:09.278551 sharedlibraryloader.cpp:132] Failed to create addon: dbus Unable to request dbus name. Is there another fcitx already running?
+I2026-12-28 21:40:09.278571 addonmanager.cpp:204] Could not load addon dbus
+I2026-12-28 21:40:09.278608 addonmanager.cpp:312] Unloading addon pinyinhelper
+I2026-12-28 21:40:09.278627 addonmanager.cpp:312] Unloading addon unicode
+I2026-12-28 21:40:09.278641 addonmanager.cpp:312] Unloading addon waylandim
+I2026-12-28 21:40:09.278655 addonmanager.cpp:312] Unloading addon keyboard
+I2026-12-28 21:40:09.278787 addonmanager.cpp:312] Unloading addon imselector
+I2026-12-28 21:40:09.278800 addonmanager.cpp:312] Unloading addon clipboard
+I2026-12-28 21:40:09.278825 addonmanager.cpp:312] Unloading addon quickphrase
+I2026-12-28 21:40:09.279014 addonmanager.cpp:312] Unloading addon xcb
+I2026-12-28 21:40:09.279127 addonmanager.cpp:312] Unloading addon wayland
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 0
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 2
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 3
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 4
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 5
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 6
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 8
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 9
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 10
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 11
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 12
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 13
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 14
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 15
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 15
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 16
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 1
+virtual QVariant Qt6CTPlatformTheme::themeHint(QPlatformTheme::ThemeHint) const
+virtual const QPalette* Qt6CTPlatformTheme::palette(QPlatformTheme::Palette) const 0
+Fontconfig warning: We will not regenerate the cache because some cache files were generated by a newer version (0x2012001) of Fontconfig. Please regenerate the cache with the latest version of Fontconfig to avoid any unexpected behavior. (current version: 0x2011001)
+Xfce 电源管理器: 另一个电源管理器已在运行

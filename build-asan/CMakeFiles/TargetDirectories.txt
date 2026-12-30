@@ -1,0 +1,9 @@
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/dwm.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/dwm_statusbar.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/uninstall.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/edit_cache.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/rebuild_cache.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/list_install_components.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/install.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/install/local.dir
+/home/KicamonIce/.config/dwm/build-asan/CMakeFiles/install/strip.dir

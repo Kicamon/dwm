@@ -1,0 +1,1 @@
+/usr/bin/cc -fsanitize=address -fno-omit-frame-pointer -g -g -fsanitize=address -Wl,--dependency-file=CMakeFiles/dwm_statusbar.dir/link.d CMakeFiles/dwm_statusbar.dir/statusbar/statusbar.c.o -o dwm_statusbar  -lm /usr/lib/libasound.so

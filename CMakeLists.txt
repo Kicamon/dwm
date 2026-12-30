@@ -19,20 +19,6 @@ endif()
 
 option(DWM_XINERAMA "Enable Xinerama support" ON)
 
-# Equivalent of the Makefile's "check" target.
-set(_missing_required_files FALSE)
-if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/config.h")
-  message(SEND_ERROR "config.h not found, please run 'cp DEF/config.h .'")
-  set(_missing_required_files TRUE)
-endif()
-if(NOT IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/scripts")
-  message(SEND_ERROR "autostart.sh not found, please run 'cp DEF/autostart.sh .'")
-  set(_missing_required_files TRUE)
-endif()
-if(_missing_required_files)
-  message(FATAL_ERROR "dwm configuration incomplete")
-endif()
-
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(X11 REQUIRED IMPORTED_TARGET x11)
 pkg_check_modules(XFT REQUIRED IMPORTED_TARGET xft)
@@ -86,10 +72,12 @@ target_link_libraries(dwm PRIVATE
 )
 
 # statusbar
-add_executable(dwm_statusbar statusbar/statusbar.c)
+add_executable(dwm_statusbar statusbar/statusbar.c util.c)
+# A local quoted include wins; clean checkouts use the tracked defaults.
+target_include_directories(dwm_statusbar PRIVATE DEF)
 target_link_libraries(dwm_statusbar PRIVATE
   PkgConfig::ALSA
-  m
+  PkgConfig::X11
 )
 
 # man page (equivalent of sed "s/VERSION/${VERSION}/g")

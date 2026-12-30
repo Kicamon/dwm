@@ -1,20 +1,18 @@
-#! /bin/bash
+#!/bin/bash
 
-_thisdir=$DWM
-
+export DWM=${DWM:-${XDG_CONFIG_HOME:-$HOME/.config}/dwm}
 xset -b
 
-sleep 0.5
-xrandr --output HDMI-0 --primary --auto --above DP-4
+# $DWM/scripts/lock.sh &
+"$DWM/scripts/screen.sh"
 dwm_statusbar cron &
-$_thisdir/scripts/wallpaper.sh 0 start &
-picom --experimental-backends &
+hsetroot -solid '#282828'
+
+sleep 2
 xfce4-power-manager &
 dunst &
 fcitx5 &
 Snipaste &
-
-sleep 5
 otd-daemon &
 mihomo-party &
-python3 $_thisdir/scripts/network.py
+picom --experimental-backends

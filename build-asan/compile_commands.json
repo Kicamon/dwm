@@ -1,0 +1,26 @@
+[
+{
+  "directory": "/home/KicamonIce/.config/dwm/build-asan",
+  "command": "/usr/bin/cc -DVERSION=\\\"6.3\\\" -DXINERAMA -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -fsanitize=address -fno-omit-frame-pointer -g -g -std=c99 -Wall -pedantic -Wno-deprecated-declarations -o CMakeFiles/dwm.dir/drw.c.o -c /home/KicamonIce/.config/dwm/drw.c",
+  "file": "/home/KicamonIce/.config/dwm/drw.c",
+  "output": "CMakeFiles/dwm.dir/drw.c.o"
+},
+{
+  "directory": "/home/KicamonIce/.config/dwm/build-asan",
+  "command": "/usr/bin/cc -DVERSION=\\\"6.3\\\" -DXINERAMA -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -fsanitize=address -fno-omit-frame-pointer -g -g -std=c99 -Wall -pedantic -Wno-deprecated-declarations -o CMakeFiles/dwm.dir/dwm.c.o -c /home/KicamonIce/.config/dwm/dwm.c",
+  "file": "/home/KicamonIce/.config/dwm/dwm.c",
+  "output": "CMakeFiles/dwm.dir/dwm.c.o"
+},
+{
+  "directory": "/home/KicamonIce/.config/dwm/build-asan",
+  "command": "/usr/bin/cc -DVERSION=\\\"6.3\\\" -DXINERAMA -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -fsanitize=address -fno-omit-frame-pointer -g -g -std=c99 -Wall -pedantic -Wno-deprecated-declarations -o CMakeFiles/dwm.dir/util.c.o -c /home/KicamonIce/.config/dwm/util.c",
+  "file": "/home/KicamonIce/.config/dwm/util.c",
+  "output": "CMakeFiles/dwm.dir/util.c.o"
+},
+{
+  "directory": "/home/KicamonIce/.config/dwm/build-asan",
+  "command": "/usr/bin/cc   -fsanitize=address -fno-omit-frame-pointer -g -g -o CMakeFiles/dwm_statusbar.dir/statusbar/statusbar.c.o -c /home/KicamonIce/.config/dwm/statusbar/statusbar.c",
+  "file": "/home/KicamonIce/.config/dwm/statusbar/statusbar.c",
+  "output": "CMakeFiles/dwm_statusbar.dir/statusbar/statusbar.c.o"
+}
+]

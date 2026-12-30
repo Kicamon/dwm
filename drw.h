@@ -46,7 +46,7 @@ void drw_font_getexts(Fnt *font, const char *text, unsigned int len, unsigned in
                       unsigned int *h);
 
 /* Colorscheme abstraction */
-void drw_clr_create(Drw *drw, Clr *dest, const char *clrname);
+int drw_clr_create(Drw *drw, Clr *dest, const char *clrname);
 void drw_clr_free(Drw *drw, Clr *clr);
 Clr *drw_scm_create(Drw *drw, const char *clrnames[], size_t clrcount);
 
